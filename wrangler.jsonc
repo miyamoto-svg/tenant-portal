@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "tenant-portal",
+  "compatibility_date": "2026-11-14",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "services": [
+    {
+      // Self-reference service binding, the service name must match the worker name
+      // see https://opennext.js.org/cloudflare/caching
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "tenant-portal",
+    },
+  ],
+  "d1_databases": [
+    {
+      // コードからは env.DB で使う（バインディング）。
+      // 手元（--local）では、.wrangler/state の中に、本物の代わりのデータベースができる
+      "binding": "DB",
+      "database_name": "tenant-portal-db",
+      // 公開するとき（Section 8.1）に、npx wrangler d1 create で出た database_id をここに足す
+    },
+  ],
+  "images": {
+    // Enable image optimization
+    // see https://opennext.js.org/cloudflare/howtos/image
+    "binding": "IMAGES",
+  },
+  // main 以外のブランチのプレビューの設定。本番の設定は引き継がれない（Section 9.3）
+  "previews": {},
+}

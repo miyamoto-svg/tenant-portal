@@ -1,0 +1,2 @@
+# wrangler types が作るファイル（npm run cf-typegen）
+cloudflare-env.d.ts

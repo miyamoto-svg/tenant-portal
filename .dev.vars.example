@@ -1,0 +1,5 @@
+# 手元で使う秘密の値。このファイルを .dev.vars という名前でコピーして、値を書き換える
+# （.dev.vars は .gitignore に入っているので、GitHub には送られない）
+NEXTJS_ENV=development
+ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxx
+SESSION_DAYS=30

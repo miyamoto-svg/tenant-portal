@@ -1,0 +1,79 @@
+# tenant-portal
+
+ビルの入居者（テナント）が困りごとを質問すると、
+そのビルのマニュアルにもとづく答えを返す Web アプリ。
+
+## 言葉
+- 返事は日本語で書く。docs/ の文書、コミットメッセージ、画面の文言、コードのコメントも日本語で書く（スキルの本文が英語でも、作るものは日本語）
+- 説明は、プログラミングを学び始めた人に分かる言葉で書く。新しい言葉を使うときは、ひとことで意味を添える
+
+## 技術
+- Node.js 22.18 以上（おすすめは 24。.node-version に書いてある）
+- Next.js（App Router）と TypeScript。Cloudflare Workers で動かす
+- データベースは Cloudflare D1（コードからの名前は DB）
+- LLM は Claude の API。テストは Vitest（npm test）
+
+## 作業の決まり
+- 実装の前にテストを書く。テストのファイルは、頼まれない限り変えない
+- 変更は小さく分け、ユーザーストーリー1つごとにコミットする
+- 秘密の値は .dev.vars に書き、コードやコミットに入れない
+- 設計書は docs/ に置く
+
+## 守ってほしい条件
+- 回答の根拠は、そのビルのマニュアルだけにする
+- ガス、電気、消防設備の操作手順には答えない
+
+## コマンド
+- `npm run dev`：開発用のサーバ（http://localhost:3000）。D1 は、手元の代わりのデータベース（.wrangler/state）を使う
+- `npm test`：テスト。1つのファイルだけなら `npm test -- ask`
+- `npx tsc --noEmit`：型の確認。`npm run lint`：書き方の確認
+- `npm run preview`：Workers と同じ仕組みで、手元で動かす
+- `npx wrangler d1 migrations apply tenant-portal-db --local`：migrations/ の SQL で、手元の表を作る
+- `npm run seed -- 2026` のあと `npx wrangler d1 execute tenant-portal-db --local --file=seed/seed.sql`：見本のデータ（3つのビル）を入れる。ログインのコードは YURAKU-2026（有楽町Aビル）・OTEMACHI-2026（大手町Aビル）・MARUNOUCHI-2026（丸の内Aビル）
+- `npx wrangler d1 execute tenant-portal-db --local --command "SELECT * FROM buildings"`：手元の表の中身を見る
+- `npm run cf-typegen`：wrangler.jsonc や .dev.vars の名前を変えたら、型（cloudflare-env.d.ts）を作り直す
+
+## フォルダ
+- app/：画面（page.tsx）と API（app/api/**/route.ts）
+- src/lib/：API の中で使う部品。データベースは src/lib/db.ts の `getDb()` から使う
+- src/schemas/：Zod のスキーマ。prompts/：AI への指示。tests/：テスト
+- migrations/：表を作る SQL（D1 のマイグレーション）。docs/：設計書（rfp.md が依頼書）
+- wrangler.jsonc：Cloudflare の設定（D1 のバインディングなど）。open-next.config.ts：Next.js を Workers で動かす仕組みの設定
+
+## 見本のデータが使う表と列（変えない）
+- scripts/seed.mts が、seed/buildings.json の3つのビルのマニュアル（seed/manuals/ の Word・PowerPoint・PDF から取り出した文字）とよくある質問を、次の表と列に入れる。表を作るときは、この表と列を必ず入れる（列を足すのはよい）
+  - buildings(name, access_code_hash, center_phone)
+  - manual_pages(building_id, page, title, content)
+  - faqs(building_id, category, question, answer)
+
+## 用意してある部品（変えない）
+- `getDb()`（src/lib/db.ts）：D1 を使う入口
+- `apiError(status, code, message)`（src/lib/errors.ts）：エラーを `{ "error": { "code": "...", "message": "..." } }` の形で返す
+- `req(method, url, body?, sid?)`（tests/helpers.ts）：テストから API を呼ぶ
+
+## 決めた名前（自分で書き足す）
+ここは、設計で決めた名前を書き足していく場所です。書いた名前は、そのあとの Claude Code の作業で、毎回そのとおりに使われます。
+- テーブルと列：（Section 4.2 で、db-design のスキルの案を確かめてから書き足す）
+- API と返す形、エラーの code：（Section 4.2 で、api-design のスキルの案を確かめてから書き足す）
+- AI の回答の形：（Section 5.2 で、ai-design のスキルの案を確かめてから書き足す）
+- 関数：（Chapter 6・7 で作った関数を、tdd のスキルが書き足す）
+
+## コードの決まり
+- SQL の値は `getDb().prepare("SELECT ... WHERE building_id = ?").bind(id)` のように `?` で渡す。文字列をつなげて SQL を作らない
+- 見せるデータは、いつもログインしたビルの分だけにする（building_id で絞る）
+- API のエラーは `apiError(状態の番号, "CODE", "画面に出す日本語")` で、`{ "error": { "code": "...", "message": "..." } }` の形で返す
+- 入力は Zod で確かめてから使う
+- 表、列、API、エラーの code、関数の名前は、CLAUDE.md の「決めた名前」と docs/ の設計書（db.md、api.md）に従う
+- Claude のモデル名は src/lib/llm.ts の1か所の定数にする。LLM は1回の質問につき1回だけ呼ぶ
+- 秘密の値は、サーバで動くコードで `getCloudflareContext().env` から読む。"use client" のファイルでは使わない
+- テストでは、データベースと LLM を本物につながず、`vi.mock` で src/lib の部品を置き換える
+
+## スキル（.claude/skills）
+- 工程ごとのスキル（日本語）：requirements、mock、db-design、api-design、ai-design、tdd、deploy、architecture。依頼文の中でスキルの名前を挙げるか、`/名前` と打って使う
+- 困ったときのスキル（日本語）：bootcamp-guide（いま使うスキルの案内）、ask-mentor（メンターへの質問を整える）、wait-what-ja（言葉の言い換え）
+- 工程ごとのスキルが中で呼ぶスキル（英語。Addy Osmani、Matt Pocock、Cloudflare のもの）：grilling、spec-driven-development、frontend-ui-engineering、api-and-interface-design、security-and-hardening、test-driven-development、incremental-implementation、debugging-and-error-recovery、shipping-and-launch、documentation-and-adrs、wrangler、workers-best-practices。出どころとライセンスは THIRD_PARTY_NOTICES.md
+- 英語のスキルを読んだあとも、返事と作るファイルは日本語で書く
+- スキルが作るのは下書きなので、読んで直してから採る
+
+## Next.js の注意書き
+@AGENTS.md
