@@ -146,7 +146,8 @@
       </div>
 
       <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div class="space-y-6 lg:col-span-2">
+        <!-- スマホの幅では、列の箱（contents）をほどいて、中の箱を1つずつ並べる。管理センターの箱だけ order-first でいちばん上に出す -->
+        <div class="contents lg:col-span-2 lg:block lg:space-y-6">
           <!-- 大事なお知らせ：全館停電。「お困りごとを相談する」の上に、ほかのお知らせより目立つ色（#f37853 が基調）で出す。
                data-show-until の時刻（停電が終わる 12月27日（日）の終わり＝28日 0:00）を過ぎたら、下のスクリプトで隠す。
                いつから出すかは未決（docs/backlog.md「依頼主に確かめたいこと」5） -->
@@ -215,9 +216,9 @@
           </div>
         </div>
 
-        <div class="space-y-6">
-          <!-- 管理センター -->
-          <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div class="contents lg:block lg:space-y-6">
+          <!-- 管理センター（スマホの幅では、いちばん上に出す） -->
+          <div class="order-first rounded-xl border border-slate-200 bg-white p-6 shadow-xs lg:order-none">
             <h2 class="text-base font-semibold">管理センター</h2>
             <!-- 電話番号：緑系で大きく太く（オレンジの「大事なお知らせ」と意味を分ける）。
                  tel: のリンクなので、スマホで押すとそのまま電話がかかる -->
@@ -255,12 +256,20 @@
       <div class="h-8 w-48 animate-pulse rounded-md bg-slate-200"></div>
       <div class="mt-3 h-4 w-72 max-w-full animate-pulse rounded bg-slate-200"></div>
       <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div class="space-y-6 lg:col-span-2">
+        <div class="contents lg:col-span-2 lg:block lg:space-y-6">
           <div class="h-48 animate-pulse rounded-xl border border-slate-200 bg-white p-6"><div class="h-5 w-56 rounded bg-slate-200"></div><div class="mt-4 h-4 w-80 max-w-full rounded bg-slate-100"></div><div class="mt-6 h-12 rounded-md bg-slate-100"></div></div>
           <div class="h-56 animate-pulse rounded-xl border border-slate-200 bg-white"></div>
         </div>
-        <div class="space-y-6">
-          <div class="h-40 animate-pulse rounded-xl border border-slate-200 bg-white"></div>
+        <div class="contents lg:block lg:space-y-6">
+          <!-- 管理センターの電話番号は、読み込み中も出しておく（緊急のとき、待たずに電話できるように）。スマホの幅では、いちばん上に出す -->
+          <div class="order-first rounded-xl border border-slate-200 bg-white p-6 shadow-xs lg:order-none">
+            <h2 class="text-base font-semibold">管理センター</h2>
+            <a href="tel:0300000000" aria-label="管理センターに電話する 03-0000-0000"
+              class="mt-3 -mx-2 flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-[32px] font-bold leading-tight tabular-nums tracking-tight text-green-700 hover:bg-green-50 hover:text-green-800 focus-visible:outline-2 focus-visible:outline-green-700">
+              <svg class="size-8 shrink-0" aria-hidden="true"><use href="#i-phone"/></svg>03-0000-0000
+            </a>
+            <p class="mt-4 border-t border-slate-200 pt-4 text-sm text-slate-600">24時間（警備員常駐）</p>
+          </div>
           <div class="h-56 animate-pulse rounded-xl border border-slate-200 bg-white"></div>
         </div>
       </div>
@@ -291,13 +300,22 @@
           <label for="question" class="block text-sm font-medium text-slate-800">ご質問</label>
           <textarea id="question" name="question" rows="5" maxlength="500" aria-describedby="question-help"
             class="mt-1.5 block w-full resize-y rounded-md border border-slate-300 px-3 py-2.5 text-[15px] leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-3 focus:ring-brand-100">土曜日も空調は使えますか？</textarea>
-          <p id="question-help" class="mt-1.5 text-sm text-slate-600">お名前や電話番号は書かないでください</p>
-          <div class="mt-5 flex items-center justify-between gap-3">
+          <!-- 送るボタン：入力欄のすぐ下の右（入力のあと、目で探さずに押せるように） -->
+          <div class="mt-2 flex items-center justify-between gap-3">
             <span class="text-sm tabular-nums text-slate-500" id="q-count">13 / 500</span>
             <button type="submit" id="ask-submit" class="inline-flex items-center gap-2 rounded-md bg-brand-700 px-5 py-2.5 text-[15px] font-medium text-white hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-70">
               <span data-state="normal empty refused emergency error" class="flex items-center gap-2">送る<svg class="size-4" aria-hidden="true"><use href="#i-send"/></svg></span>
               <span data-state="loading" class="flex items-center gap-2"><svg class="size-4 animate-spin" aria-hidden="true"><use href="#i-spinner"/></svg>送っています…</span>
             </button>
+          </div>
+          <p id="question-help" class="mt-3 text-sm text-slate-600">お名前や電話番号は書かないでください</p>
+          <!-- 質問の例：押すと質問欄に入る（何を書けばよいか迷わないように） -->
+          <div class="mt-4">
+            <p class="text-sm font-medium text-slate-800">質問の例</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button type="button" data-example class="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-brand-600">土曜日も空調は使えますか？</button>
+              <button type="button" data-example class="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-brand-600">ゴミの分別を教えてください</button>
+            </div>
           </div>
         </form>
       </div>
@@ -343,8 +361,8 @@
             <div class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
               <div class="flex items-center gap-2">
                 <svg class="size-[18px] text-brand-700" aria-hidden="true"><use href="#i-doc"/></svg>
-                <span class="text-sm font-semibold text-brand-700">p.3</span>
                 <span class="text-[15px] font-medium">空調時間</span>
+                <span class="text-sm font-semibold text-brand-700">p.3</span>
               </div>
               <blockquote class="mt-2.5 border-l-2 border-slate-300 pl-3 text-sm leading-relaxed text-slate-700">
                 ＜事務所＞ 平日 9:00～18:00（6～9月は19:00まで）／土曜日 9:00～15:00／日曜日 なし<br>
@@ -377,8 +395,8 @@
             <div class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
               <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <svg class="size-[18px] text-brand-700" aria-hidden="true"><use href="#i-doc"/></svg>
-                <span class="text-sm font-semibold text-brand-700">p.19</span>
                 <span class="text-[15px] font-medium">管理室（有楽町Aビルディング地下2階）</span>
+                <span class="text-sm font-semibold text-brand-700">p.19</span>
               </div>
               <blockquote class="mt-2.5 border-l-2 border-slate-300 pl-3 text-sm leading-relaxed text-slate-700">
                 不審者・不審物を見かけた場合、拾得物・遺失物、盗難その他緊急時には管理室宛ご連絡下さい。
@@ -387,8 +405,8 @@
             <div class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
               <div class="flex items-center gap-2">
                 <svg class="size-[18px] text-brand-700" aria-hidden="true"><use href="#i-doc"/></svg>
-                <span class="text-sm font-semibold text-brand-700">p.7</span>
                 <span class="text-[15px] font-medium">セキュリティ</span>
+                <span class="text-sm font-semibold text-brand-700">p.7</span>
               </div>
               <blockquote class="mt-2.5 border-l-2 border-slate-300 pl-3 text-sm leading-relaxed text-slate-700">
                 24時間、警備員が地下2階管理室に常駐しております
@@ -584,6 +602,11 @@
 
   // 相談する：質問の言葉で、見本の回答を出し分ける
   $("#question").addEventListener("input", updateCount);
+  // 質問の例：押すと、その文が質問欄に入る
+  $$("[data-example]").forEach((b) => b.addEventListener("click", () => {
+    setQuestion(b.textContent);
+    $("#question").focus();
+  }));
   $("#ask-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const q = $("#question").value.trim();
