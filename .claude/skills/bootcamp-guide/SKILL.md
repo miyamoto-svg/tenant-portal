@@ -16,8 +16,9 @@ description: 「どのスキルを使えばいい？」「次に何をすれば�
 | 5.2 AI の回答 | ai-design | security-and-hardening（と claude-api） | prompts/answer.md、src/schemas/answer.ts、docs/ai-tests.md、CLAUDE.md の「決めた名前」 |
 | 6.2 ログイン、7.2 MVP | tdd | test-driven-development、incremental-implementation、security-and-hardening、workers-best-practices | テストと実装（ストーリー1つで1コミット）、CLAUDE.md の「関数：」の行 |
 | 7.1 エラー | （入口なし。「エラーを調べて」と頼む） | debugging-and-error-recovery | 原因と直し方 |
+| 8.1 公開 | （入口なし。教材のページの手順で、自分でコマンドを打つ。公開の前の確認だけ、教材の依頼文で頼む） | — | 本番の D1 と、公開した URL |
 | 9.1 2回目のイテレーション | （入口なし。作る機能を自分で決め、「この機能を足して」と直接頼む。tdd を使ってもよい） | — | 自分で決めた機能のテストと実装 |
-| 8.1 公開、9.3 プレビュー | deploy | shipping-and-launch、wrangler、workers-best-practices | docs/deploy.md |
+| 9.3 プレビュー | deploy | shipping-and-launch、wrangler、workers-best-practices | docs/deploy.md |
 | 10.2 構成図 | architecture | documentation-and-adrs | docs/architecture.md |
 
 - db-design、api-design、ai-design は、名前の案（おすすめの名前）を出す。人が読んで決め、「CLAUDE.md の『決めた名前』に書き足して」と頼むと、スキルが書き足す

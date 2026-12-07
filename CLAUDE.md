@@ -64,7 +64,7 @@
 - API のエラーは `apiError(状態の番号, "CODE", "画面に出す日本語")` で、`{ "error": { "code": "...", "message": "..." } }` の形で返す
 - 入力は Zod で確かめてから使う
 - 表、列、API、エラーの code、関数の名前は、CLAUDE.md の「決めた名前」と docs/ の設計書（db.md、api.md）に従う
-- Claude のモデル名は src/lib/llm.ts の1か所の定数にする。LLM は1回の質問につき1回だけ呼ぶ
+- Claude のモデルは claude-haiku-5-5 を使う（速く答えるため。Opus は使わない）。モデル名は src/lib/llm.ts の1か所の定数にする。LLM は1回の質問につき1回だけ呼ぶ
 - 秘密の値は、サーバで動くコードで `getCloudflareContext().env` から読む。"use client" のファイルでは使わない
 - テストでは、データベースと LLM を本物につながず、`vi.mock` で src/lib の部品を置き換える
 

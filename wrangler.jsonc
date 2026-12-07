@@ -25,11 +25,21 @@
       // 公開するとき（Section 8.1）に、npx wrangler d1 create で出た database_id をここに足す
     },
   ],
+  // 秘密ではない設定の値。コードからは env.SESSION_DAYS で使う（ログインの期限の日数）。
+  // 秘密の値（ANTHROPIC_API_KEY）はここに書かず、npx wrangler secret put で入れる（Section 8.1）
+  "vars": {
+    "SESSION_DAYS": "30",
+  },
   "images": {
     // Enable image optimization
     // see https://opennext.js.org/cloudflare/howtos/image
     "binding": "IMAGES",
   },
-  // main 以外のブランチのプレビューの設定。本番の設定は引き継がれない（Section 9.3）
-  "previews": {},
+  // main 以外のブランチのプレビューの設定。上の vars と d1_databases は、プレビューには引き継がれない（Section 9.3）。
+  // そのため、SESSION_DAYS はここにも書いてある。プレビュー用の D1 は、Section 9.3 で、この中に d1_databases として足す
+  "previews": {
+    "vars": {
+      "SESSION_DAYS": "30",
+    },
+  },
 }

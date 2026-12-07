@@ -38,7 +38,7 @@ Claude Code で `/名前` と打つか、頼む文の中で名前を挙げると
 | api-design | 4.2 | docs/api.md、CLAUDE.md の「決めた名前」（頼んだとき） | api-and-interface-design |
 | ai-design | 5.2 | prompts/answer.md、src/schemas/answer.ts、docs/ai-tests.md、CLAUDE.md の「決めた名前」（頼んだとき） | security-and-hardening（と Claude Code に入っている claude-api） |
 | tdd | 6.2、7.2（9.1 では使わなくてよい） | 失敗するテスト → 実装 → コミット（作った関数を CLAUDE.md の「決めた名前」に足す） | test-driven-development、incremental-implementation、security-and-hardening、workers-best-practices |
-| deploy | 8.1、9.3 | docs/deploy.md（公開とプレビューの手順） | shipping-and-launch、wrangler、workers-best-practices |
+| deploy | 9.3（8.1 の最初の公開は、教材の手順で自分で進める） | docs/deploy.md（プレビューと公開の手順） | shipping-and-launch、wrangler、workers-best-practices |
 | architecture | 10.2 | docs/architecture.md | documentation-and-adrs |
 
 ### 困ったときのスキル（日本語）
