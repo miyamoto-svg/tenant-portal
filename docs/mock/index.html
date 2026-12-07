@@ -26,6 +26,11 @@
     --color-brand-700: #1f3d6e;
     --color-brand-800: #18305a;
     --color-brand-900: #122445;
+    /* 大事なお知らせの色（#f37853 が基調）。文字は読みやすさのため濃い色を使う */
+    --color-notice-50: #fef3ee;
+    --color-notice-500: #f37853;
+    --color-notice-900: #7a2a12;
+    --color-notice-950: #3d140a;
     --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
   }
   @layer base {
@@ -142,6 +147,24 @@
 
       <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
+          <!-- 大事なお知らせ：全館停電。「お困りごとを相談する」の上に、ほかのお知らせより目立つ色（#f37853 が基調）で出す。
+               data-show-until の時刻（停電が終わる 12月27日（日）の終わり＝28日 0:00）を過ぎたら、下のスクリプトで隠す。
+               いつから出すかは未決（docs/backlog.md「依頼主に確かめたいこと」5） -->
+          <section id="outage-notice" data-show-until="2026-12-28T00:00:00+09:00" aria-labelledby="outage-title"
+            class="rounded-xl border-2 border-notice-500 bg-notice-50 p-5 sm:p-6">
+            <div class="flex gap-3">
+              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-notice-500 text-notice-950"><svg class="size-6" aria-hidden="true"><use href="#i-alert"/></svg></span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span class="rounded bg-notice-500 px-2 py-0.5 text-xs font-bold text-notice-950">大事なお知らせ</span>
+                  <p class="text-sm font-semibold tabular-nums text-notice-900">12月26日（土）〜27日（日）予定</p>
+                </div>
+                <h2 id="outage-title" class="mt-1.5 text-lg font-bold text-notice-950">全館停電（年1回の法定点検）</h2>
+                <p class="mt-1 text-[15px] text-notice-950">電気・水道などの設備が止まります。業務のご予定をご確認ください · p.9</p>
+              </div>
+            </div>
+          </section>
+
           <!-- 相談の入口 -->
           <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
             <div class="flex items-center gap-3">
@@ -196,8 +219,11 @@
           <!-- 管理センター -->
           <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
             <h2 class="text-base font-semibold">管理センター</h2>
-            <a href="tel:03-0000-0000" class="mt-3 flex items-center gap-2.5 text-2xl font-semibold tabular-nums tracking-tight text-brand-700 hover:underline">
-              <svg class="size-6" aria-hidden="true"><use href="#i-phone"/></svg>03-0000-0000
+            <!-- 電話番号：緑系で大きく太く（オレンジの「大事なお知らせ」と意味を分ける）。
+                 tel: のリンクなので、スマホで押すとそのまま電話がかかる -->
+            <a href="tel:0300000000" aria-label="管理センターに電話する 03-0000-0000"
+              class="mt-3 -mx-2 flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-[32px] font-bold leading-tight tabular-nums tracking-tight text-green-700 hover:bg-green-50 hover:text-green-800 focus-visible:outline-2 focus-visible:outline-green-700">
+              <svg class="size-8 shrink-0" aria-hidden="true"><use href="#i-phone"/></svg>03-0000-0000
             </a>
             <dl class="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm">
               <div class="flex justify-between gap-4"><dt class="text-slate-600">場所</dt><dd>地下2階 南側 管理室</dd></div>
@@ -211,13 +237,9 @@
               <svg class="size-[18px] text-slate-500" aria-hidden="true"><use href="#i-bell"/></svg>
               <h2 class="text-base font-semibold">お知らせ</h2>
             </div>
+            <!-- 全館停電は、ホームのいちばん上（#outage-notice）に移した -->
             <ul class="mt-4 space-y-4">
               <li>
-                <p class="text-sm tabular-nums text-slate-600">12月26日（土）〜27日（日）予定</p>
-                <p class="mt-1 text-[15px] font-medium">全館停電（年1回の法定点検）</p>
-                <p class="mt-1 text-sm text-slate-600">電気・水道などの設備が止まります · p.9</p>
-              </li>
-              <li class="border-t border-slate-200 pt-4">
                 <p class="text-sm text-slate-600">年6回程度</p>
                 <p class="mt-1 text-[15px] font-medium">貸室内の設備点検</p>
                 <p class="mt-1 text-sm text-slate-600">都度、事前にお知らせを配布します · p.10</p>
@@ -533,6 +555,9 @@
       a.classList.toggle("text-slate-600", !on);
       on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
+    // 大事なお知らせ：data-show-until の時刻を過ぎたら隠す
+    const outage = $("#outage-notice");
+    outage.hidden = Date.now() >= new Date(outage.dataset.showUntil).getTime();
     document.title = `${SCREENS[id]} | テナントポータル`;
     window.scrollTo(0, 0);
     renderPanel(id);
