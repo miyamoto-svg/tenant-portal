@@ -150,8 +150,9 @@
         <div class="contents lg:col-span-2 lg:block lg:space-y-6">
           <!-- 大事なお知らせ：全館停電。「お困りごとを相談する」の上に、ほかのお知らせより目立つ色（#f37853 が基調）で出す。
                data-show-until の時刻（停電が終わる 12月27日（日）の終わり＝28日 0:00）を過ぎたら、下のスクリプトで隠す。
-               いつから出すかは未決（docs/backlog.md「依頼主に確かめたいこと」5） -->
-          <section id="outage-notice" data-show-until="2026-12-28T00:00:00+09:00" aria-labelledby="outage-title"
+               いつから出すかは未決（docs/backlog.md「依頼主に確かめたいこと」5）
+               data-starts-at（停電が始まる日）までの日数を、下のスクリプトで「あと◯日」と出す -->
+          <section id="outage-notice" data-starts-at="2026-12-26T00:00:00+09:00" data-show-until="2026-12-28T00:00:00+09:00" aria-labelledby="outage-title"
             class="rounded-xl border-2 border-notice-500 bg-notice-50 p-5 sm:p-6">
             <div class="flex gap-3">
               <span class="grid size-10 shrink-0 place-items-center rounded-full bg-notice-500 text-notice-950"><svg class="size-6" aria-hidden="true"><use href="#i-alert"/></svg></span>
@@ -159,6 +160,8 @@
                 <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span class="rounded bg-notice-500 px-2 py-0.5 text-xs font-bold text-notice-950">大事なお知らせ</span>
                   <p class="text-sm font-semibold tabular-nums text-notice-900">12月26日（土）〜27日（日）予定</p>
+                  <!-- 日数はスクリプトが入れる（ページを開いた日から数える） -->
+                  <span id="outage-countdown" class="rounded-full border border-notice-500 bg-white px-2.5 py-0.5 text-sm font-bold tabular-nums text-notice-950"></span>
                 </div>
                 <h2 id="outage-title" class="mt-1.5 text-lg font-bold text-notice-950">全館停電（年1回の法定点検）</h2>
                 <p class="mt-1 text-[15px] text-notice-950">電気・水道などの設備が止まります。業務のご予定をご確認ください · p.9</p>
@@ -576,6 +579,14 @@
     // 大事なお知らせ：data-show-until の時刻を過ぎたら隠す
     const outage = $("#outage-notice");
     outage.hidden = Date.now() >= new Date(outage.dataset.showUntil).getTime();
+    // 「あと◯日」：日本時間の日付どうしで、停電が始まる日まで何日あるかを数える（時刻は見ない）
+    const jstDay = (d) => {
+      const [y, m, day] = d.toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" }).split("-").map(Number);
+      return Date.UTC(y, m - 1, day) / 86400000; // 1970年1月1日から数えた日数
+    };
+    const daysLeft = jstDay(new Date(outage.dataset.startsAt)) - jstDay(new Date());
+    $("#outage-countdown").textContent =
+      daysLeft > 1 ? `あと${daysLeft}日` : daysLeft === 1 ? "明日から" : "本日 停電中";
     document.title = `${SCREENS[id]} | テナントポータル`;
     window.scrollTo(0, 0);
     renderPanel(id);
