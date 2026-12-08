@@ -53,7 +53,12 @@
 
 ## 決めた名前（自分で書き足す）
 ここは、設計で決めた名前を書き足していく場所です。書いた名前は、そのあとの Claude Code の作業で、毎回そのとおりに使われます。
-- テーブルと列：（Section 4.2 で、db-design のスキルの案を確かめてから書き足す）
+- テーブルと列（docs/db.md、migrations/0001_init.sql）：
+  - buildings(id INTEGER PRIMARY KEY, name TEXT NOT NULL, access_code_hash TEXT NOT NULL UNIQUE, center_phone TEXT)
+  - sessions(id TEXT PRIMARY KEY, building_id INTEGER NOT NULL REFERENCES buildings(id), created_at TEXT NOT NULL DEFAULT (datetime('now')), expires_at TEXT NOT NULL)
+  - manual_pages(id INTEGER PRIMARY KEY, building_id INTEGER NOT NULL REFERENCES buildings(id), page INTEGER NOT NULL, title TEXT NOT NULL, content TEXT NOT NULL)
+  - faqs(id INTEGER PRIMARY KEY, building_id INTEGER NOT NULL REFERENCES buildings(id), category TEXT NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0)
+  - inquiries(id INTEGER PRIMARY KEY, building_id INTEGER NOT NULL REFERENCES buildings(id), session_id TEXT REFERENCES sessions(id) ON DELETE SET NULL, question TEXT NOT NULL, answer TEXT, urgency TEXT CHECK (urgency IN ('high','medium','low')), category TEXT, source_page INTEGER, resolved INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')))
 - API と返す形、エラーの code：（Section 4.2 で、api-design のスキルの案を確かめてから書き足す）
 - AI の回答の形：（Section 5.2 で、ai-design のスキルの案を確かめてから書き足す）
 - 関数：（Chapter 6・7 で作った関数を、tdd のスキルが書き足す）
