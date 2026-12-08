@@ -59,7 +59,12 @@
   - manual_pages(id INTEGER PRIMARY KEY, building_id INTEGER NOT NULL REFERENCES buildings(id), page INTEGER NOT NULL, title TEXT NOT NULL, content TEXT NOT NULL)
   - faqs(id INTEGER PRIMARY KEY, building_id INTEGER NOT NULL REFERENCES buildings(id), category TEXT NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0)
   - inquiries(id INTEGER PRIMARY KEY, building_id INTEGER NOT NULL REFERENCES buildings(id), session_id TEXT REFERENCES sessions(id) ON DELETE SET NULL, question TEXT NOT NULL, answer TEXT, urgency TEXT CHECK (urgency IN ('high','medium','low')), category TEXT, source_page INTEGER, resolved INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')))
-- API と返す形、エラーの code：（Section 4.2 で、api-design のスキルの案を確かめてから書き足す）
+- API と返す形、エラーの code（docs/api.md）：
+  - POST /api/session：送る { "code": string } → 200 { "building_name": string } と Set-Cookie（sid。HttpOnly、SameSite=Lax、期限 SESSION_DAYS 日）。コードが違う・空なら 401 INVALID_CODE
+  - DELETE /api/session：送るものなし → 204（中身なし）。Cookie も消す。ログインしていなくても 204
+  - POST /api/ask：送る { "question": string }（前後の空白を除いて1〜500文字。src/schemas/ask.ts の AskSchema）→ 200 { "answer": string, "urgency": "high" | "medium" | "low", "category": string, "source_page": number | null, "source_title": string | null } の5つだけ（source_title は根拠のページの manual_pages.title。根拠がなければ source_page と一緒に null）。400 INVALID_QUESTION、401 NOT_LOGGED_IN、503 LLM_UNAVAILABLE
+  - エラーの code：INVALID_CODE（401。ログインのコードが違う、または空）、NOT_LOGGED_IN（401。ログインしていない、セッションがない、期限切れ）、INVALID_QUESTION（400。質問が空、または長すぎる）、LLM_UNAVAILABLE（503。LLM が使えない、または回答の形が読み取れない）、TOO_MANY_REQUESTS（429。回数の上限。取り決めだけで、MVP では作らない）
+  - エラーはすべて apiError で { "error": { "code", "message" } } の形。ビルの id は送るものに入れず、Cookie のセッションから決める
 - AI の回答の形：（Section 5.2 で、ai-design のスキルの案を確かめてから書き足す）
 - 関数：（Chapter 6・7 で作った関数を、tdd のスキルが書き足す）
 
