@@ -65,7 +65,7 @@
   - POST /api/ask：送る { "question": string }（前後の空白を除いて1〜500文字。src/schemas/ask.ts の AskSchema）→ 200 { "answer": string, "urgency": "high" | "medium" | "low", "category": string, "source_page": number | null, "source_title": string | null } の5つだけ（source_title は根拠のページの manual_pages.title。根拠がなければ source_page と一緒に null）。400 INVALID_QUESTION、401 NOT_LOGGED_IN、503 LLM_UNAVAILABLE
   - エラーの code：INVALID_CODE（401。ログインのコードが違う、または空）、NOT_LOGGED_IN（401。ログインしていない、セッションがない、期限切れ）、INVALID_QUESTION（400。質問が空、または長すぎる）、LLM_UNAVAILABLE（503。LLM が使えない、または回答の形が読み取れない）、TOO_MANY_REQUESTS（429。回数の上限。取り決めだけで、MVP では作らない）
   - エラーはすべて apiError で { "error": { "code", "message" } } の形。ビルの id は送るものに入れず、Cookie のセッションから決める
-- AI の回答の形：（Section 5.2 で、ai-design のスキルの案を確かめてから書き足す）
+- AI の回答の形：AnswerSchema（src/schemas/answer.ts。answer: string、urgency: "high" | "medium" | "low"、category: "空調" | "ゴミ" | "入退館" | "水回り" | "照明" | "その他"、source_page: number | null）と型 Answer。API の返す形は AskResponseSchema（AnswerSchema に source_title: string | null を足す）と型 AskResponse
 - 関数：（Chapter 6・7 で作った関数を、tdd のスキルが書き足す）
 
 ## コードの決まり
