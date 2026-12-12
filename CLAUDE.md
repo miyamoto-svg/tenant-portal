@@ -66,7 +66,11 @@
   - エラーの code：INVALID_CODE（401。ログインのコードが違う、または空）、NOT_LOGGED_IN（401。ログインしていない、セッションがない、期限切れ）、INVALID_QUESTION（400。質問が空、または長すぎる）、LLM_UNAVAILABLE（503。LLM が使えない、または回答の形が読み取れない）、TOO_MANY_REQUESTS（429。回数の上限。取り決めだけで、MVP では作らない）
   - エラーはすべて apiError で { "error": { "code", "message" } } の形。ビルの id は送るものに入れず、Cookie のセッションから決める
 - AI の回答の形：AnswerSchema（src/schemas/answer.ts。answer: string、urgency: "high" | "medium" | "low"、category: "空調" | "ゴミ" | "入退館" | "水回り" | "照明" | "その他"、source_page: number | null）と型 Answer。API の返す形は AskResponseSchema（AnswerSchema に source_title: string | null を足す）と型 AskResponse
-- 関数：（Chapter 6・7 で作った関数を、tdd のスキルが書き足す）
+- 関数：
+  - src/lib/session.ts：SESSION_COOKIE（"sid"）、型 Session（sessionId、buildingId、buildingName、centerPhone）、hashCode、findBuildingByCode、createSession、getSession（ログインの状態を確かめる。期限内なら Session、sid が無い・見つからない・期限切れなら null。ほかの API はこれでログインを確かめる）、deleteSession、readSid（Request の Cookie から sid）、sessionCookie（Set-Cookie の文）
+  - src/lib/config.ts：getSessionDays
+  - src/schemas/session.ts：LoginSchema（POST /api/session の { code }）
+  - tests/fake-db.ts：fakeDb（テスト用のにせの D1）
 
 ## コードの決まり
 - SQL の値は `getDb().prepare("SELECT ... WHERE building_id = ?").bind(id)` のように `?` で渡す。文字列をつなげて SQL を作らない
