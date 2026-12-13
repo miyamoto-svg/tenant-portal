@@ -72,6 +72,10 @@
   - src/schemas/session.ts：LoginSchema（POST /api/session の { code }）
   - tests/fake-db.ts：fakeDb（テスト用のにせの D1）
   - src/lib/search.ts：型 ManualPage（page、title、content）、bigrams（文を2文字の組にする。空白・句読点で区切り、ひらがなだけの組は除く）、rankPages（点数2以上を、点数の高い順に3ページまで）、searchPages（buildingId と質問から、そのビルの manual_pages を探す。ストーリー3の POST /api/ask で使う）
+  - src/schemas/ask.ts：AskSchema（POST /api/ask の { question }）、MAX_QUESTION_LENGTH（500）
+  - src/lib/redact.ts：redactPersonalInfo（電話番号を [電話番号]、メールアドレスを [メール] に伏せる）
+  - src/lib/llm.ts：MODEL（"claude-haiku-5-5"）、型 AnswerInput（question、pages、centerPhone）、buildUserMessage（LLM に送る文。manual・center_phone・question のタグで包む）、generateAnswer（Claude を1回呼び、回答の JSON を返す。形の確かめは呼ぶ側で AnswerSchema）
+  - src/lib/inquiries.ts：recordInquiry（質問と回答を inquiries に記録する）
 
 ## コードの決まり
 - SQL の値は `getDb().prepare("SELECT ... WHERE building_id = ?").bind(id)` のように `?` で渡す。文字列をつなげて SQL を作らない
