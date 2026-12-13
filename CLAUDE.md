@@ -76,6 +76,7 @@
   - src/lib/redact.ts：redactPersonalInfo（電話番号を [電話番号]、メールアドレスを [メール] に伏せる）
   - src/lib/llm.ts：MODEL（"claude-haiku-5-5"）、型 AnswerInput（question、pages、centerPhone）、buildUserMessage（LLM に送る文。manual・center_phone・question のタグで包む）、generateAnswer（Claude を1回呼び、回答の JSON を返す。形の確かめは呼ぶ側で AnswerSchema）
   - src/lib/inquiries.ts：recordInquiry（質問と回答を inquiries に記録する）
+  - src/lib/emergency.ts：EMERGENCY_MESSAGE（「すぐに管理センターへ電話してください」）、型 EmergencyNotice（message、phone）、emergencyNotice（urgency と centerPhone から、high のときだけ文と電話番号を返す。medium・low は null）
 
 ## コードの決まり
 - SQL の値は `getDb().prepare("SELECT ... WHERE building_id = ?").bind(id)` のように `?` で渡す。文字列をつなげて SQL を作らない
