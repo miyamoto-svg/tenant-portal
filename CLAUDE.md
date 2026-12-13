@@ -76,6 +76,8 @@
   - src/lib/redact.ts：redactPersonalInfo（電話番号を [電話番号]、メールアドレスを [メール] に伏せる）
   - src/lib/llm.ts：MODEL（"claude-haiku-5-5"）、型 AnswerInput（question、pages、centerPhone）、buildUserMessage（LLM に送る文。manual・center_phone・question のタグで包む）、generateAnswer（Claude を1回呼び、回答の JSON を返す。形の確かめは呼ぶ側で AnswerSchema）
   - src/lib/inquiries.ts：recordInquiry（質問と回答を inquiries に記録する）
+  - src/lib/faqs.ts：型 Faq（id、question、answer）、型 FaqGroup（category、faqs）、groupFaqs（行を分類ごとにまとめる。分類は初めて出てきた順）、listFaqs（buildingId から、そのビルの faqs を id の順に取り出して分類ごとにまとめる。ストーリー5 の相談する画面で使う。API は作らず、画面のサーバ側から呼ぶ）
+  - app/ask/FaqList.tsx：よくある質問の一覧の画面の部品（分類ごとの見出しと、押すと答えが開く質問）
   - src/lib/emergency.ts：EMERGENCY_MESSAGE（「すぐに管理センターへ電話してください」）、型 EmergencyNotice（message、phone）、emergencyNotice（urgency と centerPhone から、high のときだけ文と電話番号を返す。medium・low は null）
 
 ## コードの決まり

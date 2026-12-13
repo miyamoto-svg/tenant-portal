@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { emergencyNotice } from "@/src/lib/emergency";
 import { MAX_QUESTION_LENGTH } from "@/src/schemas/ask";
@@ -19,7 +19,8 @@ type State =
   | { kind: "error"; message: string | null };
 
 // 質問の欄と、回答の表示。centerPhone はログインしたビルの管理センターの電話番号
-export default function AskForm({ centerPhone }: { centerPhone: string | null }) {
+// children：回答の下に出すもの（よくある質問の一覧）
+export default function AskForm({ centerPhone, children }: { centerPhone: string | null; children?: ReactNode }) {
   const router = useRouter();
   const [question, setQuestion] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
@@ -130,6 +131,7 @@ export default function AskForm({ centerPhone }: { centerPhone: string | null })
         {state.kind === "answered" && (
           <Answered question={state.question} result={state.result} centerPhone={centerPhone} />
         )}
+        {children}
       </div>
     </div>
   );

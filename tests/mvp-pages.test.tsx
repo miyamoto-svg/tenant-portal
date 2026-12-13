@@ -13,6 +13,8 @@ vi.mock("next/navigation", () => ({
   useRouter: vi.fn(),
 }));
 vi.mock("@/src/lib/session", () => ({ SESSION_COOKIE: "sid", getSession: vi.fn() }));
+// よくある質問（ストーリー5）は、このファイルでは確かめないので、空の一覧を返す
+vi.mock("@/src/lib/faqs", () => ({ listFaqs: vi.fn(async () => []) }));
 
 import { cookies } from "next/headers";
 import { redirect, useRouter } from "next/navigation";
