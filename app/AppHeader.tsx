@@ -10,10 +10,10 @@ const NAV = [
 // ログインのあとの画面で共通のヘッダー（ビルの名前、メニュー、ログアウト）
 export default function AppHeader({ buildingName, current }: { buildingName: string; current: "home" | "ask" }) {
   return (
-    <header className="border-b border-slate-200 bg-white">
+    <header className="border-t-4 border-b border-t-brand-500 border-b-slate-200 bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 sm:px-6">
         <Link href="/" className="mr-auto flex min-w-0 items-center gap-2.5 py-3">
-          <span className="grid size-8 shrink-0 place-items-center rounded-md bg-brand-700 text-white">
+          <span className="grid size-8 shrink-0 place-items-center rounded-md bg-brand-500 text-white">
             <Icon name="building" className="size-5" />
           </span>
           <span className="truncate text-[15px] font-semibold tracking-tight">テナントポータル</span>
@@ -32,7 +32,7 @@ export default function AppHeader({ buildingName, current }: { buildingName: str
                 href={item.href}
                 aria-current={on ? "page" : undefined}
                 className={`flex flex-1 items-center justify-center gap-2 border-b-2 px-3 py-3 text-sm sm:flex-none sm:py-[18px] ${
-                  on ? "border-brand-700 font-medium text-brand-700" : "border-transparent text-slate-600 hover:text-slate-900"
+                  on ? "border-accent-400 font-medium text-brand-700" : "border-transparent text-slate-600 hover:text-slate-900"
                 }`}
               >
                 <Icon name={item.icon} className="size-[18px]" />

@@ -196,11 +196,11 @@ function Answered({
         <div className="border-t border-slate-200 px-6 py-5">
           <h3 className="text-sm font-semibold text-slate-800">根拠</h3>
           <div className="mt-3 flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-4">
-            <Icon name="doc" className="size-[18px] text-brand-700" />
+            <Icon name="doc" className="size-[18px] text-accent-600" />
             <span data-testid="source" className="text-[15px]">
               {result.source_page !== null ? (
                 <>
-                  <span className="font-semibold text-brand-700">p.{result.source_page}</span>{" "}
+                  <span className="font-semibold text-accent-700">p.{result.source_page}</span>{" "}
                   <span className="font-medium">{result.source_title}</span>
                 </>
               ) : (

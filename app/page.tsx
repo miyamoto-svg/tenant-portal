@@ -24,7 +24,7 @@ export default async function Home() {
           {/* 相談の入口 */}
           <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-2">
             <div className="flex items-center gap-3">
-              <span className="grid size-9 place-items-center rounded-lg bg-brand-50 text-brand-700">
+              <span className="grid size-9 place-items-center rounded-lg bg-accent-50 text-accent-700">
                 <Icon name="chat" className="size-5" />
               </span>
               <h2 className="text-lg font-semibold">お困りごとを相談する</h2>

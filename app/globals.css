@@ -1,14 +1,23 @@
 @import "tailwindcss";
 
-/* 色と文字（docs/mock/index.html と同じ） */
+/* 色と文字 */
 @theme {
-  --color-brand-50: #f0f4fa;
-  --color-brand-100: #dde6f3;
-  --color-brand-200: #bccde6;
-  --color-brand-600: #2a4c82;
-  --color-brand-700: #1f3d6e;
-  --color-brand-800: #18305a;
-  --color-brand-900: #122445;
+  /* メインの色（ターコイズ #00c2c4 が 500）。白い文字をのせるボタンや、白地の文字には 700 より濃い段を使う */
+  --color-brand-50: #e6f9f9;
+  --color-brand-100: #c7f1f1;
+  --color-brand-200: #94e4e5;
+  --color-brand-500: #00c2c4;
+  --color-brand-600: #009a9c;
+  --color-brand-700: #007a7c;
+  --color-brand-800: #006163;
+  --color-brand-900: #004a4b;
+  /* アクセントの色（コーラル #f37853 が 400）。白地の文字には 700 を使う */
+  --color-accent-50: #fef3ef;
+  --color-accent-100: #fde2d8;
+  --color-accent-200: #fbc5b2;
+  --color-accent-400: #f37853;
+  --color-accent-600: #e0602f;
+  --color-accent-700: #c2481f;
   --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
 }
 
