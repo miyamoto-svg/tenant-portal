@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { Icon } from "../Icon";
 
 // コードの欄が1つだけのログインのフォーム。社員ごとの ID やパスワードの欄はない
 export default function LoginForm() {
@@ -34,36 +35,58 @@ export default function LoginForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4" noValidate>
-      <div>
-        <label htmlFor="code" className="mb-1 block font-medium">
+    <>
+      {error && (
+        <div
+          role="alert"
+          className="mt-5 flex gap-2.5 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-800"
+        >
+          <Icon name="alert" className="mt-0.5 size-[18px] shrink-0" />
+          <p id="code-error">{error}</p>
+        </div>
+      )}
+      <form onSubmit={onSubmit} className="mt-6" noValidate>
+        <label htmlFor="code" className="block text-sm font-medium text-slate-800">
           ビルのコード
         </label>
-        <input
-          id="code"
-          name="code"
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          autoComplete="off"
-          autoCapitalize="characters"
-          placeholder="例：YURAKU-2026"
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? "code-error" : undefined}
-          className="w-full rounded border border-slate-300 bg-white px-3 py-2 text-lg"
-        />
-      </div>
-      {error && (
-        <p id="code-error" role="alert" className="text-red-700">
-          {error}
+        <div className="relative mt-1.5">
+          <Icon
+            name="key"
+            className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-slate-400"
+          />
+          <input
+            id="code"
+            name="code"
+            type="text"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            placeholder="例：YURAKU-2026"
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "code-help code-error" : "code-help"}
+            className="block w-full rounded-md border border-slate-300 bg-white py-2.5 pl-10 pr-3 font-mono text-[15px] tracking-wide text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-3 focus:ring-brand-100 aria-invalid:border-red-400 aria-invalid:ring-red-100"
+          />
+        </div>
+        <p id="code-help" className="mt-1.5 text-sm text-slate-600">
+          入居のときにお配りした、ビルのコードです
         </p>
-      )}
-      <button
-        type="submit"
-        disabled={sending}
-        className="w-full rounded bg-blue-700 px-4 py-2 font-bold text-white disabled:opacity-60"
-      >
-        {sending ? "確かめています…" : "ログイン"}
-      </button>
-    </form>
+        <button
+          type="submit"
+          disabled={sending}
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-brand-700 px-4 py-2.5 text-[15px] font-medium text-white hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {sending ? (
+            <>
+              <Icon name="spinner" className="size-[18px] animate-spin" />
+              確認しています…
+            </>
+          ) : (
+            "ログイン"
+          )}
+        </button>
+      </form>
+    </>
   );
 }
