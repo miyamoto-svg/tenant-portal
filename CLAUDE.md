@@ -71,6 +71,7 @@
   - src/lib/config.ts：getSessionDays
   - src/schemas/session.ts：LoginSchema（POST /api/session の { code }）
   - tests/fake-db.ts：fakeDb（テスト用のにせの D1）
+  - src/lib/search.ts：型 ManualPage（page、title、content）、bigrams（文を2文字の組にする。空白・句読点で区切り、ひらがなだけの組は除く）、rankPages（点数2以上を、点数の高い順に3ページまで）、searchPages（buildingId と質問から、そのビルの manual_pages を探す。ストーリー3の POST /api/ask で使う）
 
 ## コードの決まり
 - SQL の値は `getDb().prepare("SELECT ... WHERE building_id = ?").bind(id)` のように `?` で渡す。文字列をつなげて SQL を作らない
